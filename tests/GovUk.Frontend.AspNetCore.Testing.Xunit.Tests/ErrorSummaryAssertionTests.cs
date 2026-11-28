@@ -1,7 +1,7 @@
 using AngleSharp.Html.Dom;
 using GovUk.Frontend.AspNetCore.ComponentGeneration;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests.Xunit;
+namespace GovUk.Frontend.AspNetCore.Testing.Xunit.Tests;
 
 public class ErrorSummaryAssertionTests
 {

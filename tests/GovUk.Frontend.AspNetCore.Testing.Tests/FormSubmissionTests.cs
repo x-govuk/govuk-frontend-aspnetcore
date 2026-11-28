@@ -1,5 +1,5 @@
 using System.Text;
-using GovUk.Frontend.AspNetCore.Testing.Tests.Pages;
+using GovUk.Frontend.AspNetCore.Testing.TestSupport.Pages;
 
 namespace GovUk.Frontend.AspNetCore.Testing.Tests;
 

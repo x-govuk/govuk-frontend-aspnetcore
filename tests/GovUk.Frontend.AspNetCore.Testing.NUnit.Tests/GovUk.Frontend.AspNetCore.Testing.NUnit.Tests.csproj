@@ -20,17 +20,15 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore\GovUk.Frontend.AspNetCore.csproj" />
     <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore.Testing.NUnit\GovUk.Frontend.AspNetCore.Testing.NUnit.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- Renders components through the library's own generator, as the core package's tests do -->
-    <Compile Include="..\GovUk.Frontend.AspNetCore.Testing.Tests\Render.cs" Link="Render.cs" />
+    <!-- Render, shared with the other testing packages' test projects -->
+    <ProjectReference Include="..\GovUk.Frontend.AspNetCore.Testing.TestSupport\GovUk.Frontend.AspNetCore.Testing.TestSupport.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- Directory.Build.props adds xUnit's namespace to every test project -->
     <Using Remove="Xunit" />
     <Using Include="NUnit.Framework" />
+    <Using Include="GovUk.Frontend.AspNetCore.Testing.TestSupport" />
     <!-- The package adds these through buildTransitive, which a ProjectReference doesn't import -->
     <Using Include="GovUk.Frontend.AspNetCore.Testing.NUnit" />
     <AssemblyAttribute Include="GovUk.Frontend.AspNetCore.Testing.NUnit.GovUkValueFormattersAttribute" />

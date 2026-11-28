@@ -51,6 +51,7 @@ jobs:
         run: |
           just unit-tests --configuration Debug --no-build
           just testing-tests --configuration Debug --no-build
+          just testing-xunit-tests --configuration Debug --no-build
           just testing-nunit-tests --configuration Debug --no-build
           just testing-playwright-tests --configuration Debug --no-build
           just integration-tests --configuration Debug --no-build
@@ -90,6 +91,7 @@ jobs:
         run: |
           just unit-tests --configuration Release --no-build
           just testing-tests --configuration Release --no-build
+          just testing-xunit-tests --configuration Release --no-build
           just testing-nunit-tests --configuration Release --no-build
           just testing-playwright-tests --configuration Release --no-build
           just integration-tests --configuration Release --no-build

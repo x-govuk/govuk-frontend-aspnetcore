@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests.Xunit;
+namespace GovUk.Frontend.AspNetCore.Testing.Xunit.Tests;
 
 internal static class AssertFailure
 {

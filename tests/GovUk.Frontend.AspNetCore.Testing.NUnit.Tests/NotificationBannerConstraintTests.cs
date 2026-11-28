@@ -1,6 +1,5 @@
 using AngleSharp.Html.Dom;
 using GovUk.Frontend.AspNetCore.ComponentGeneration;
-using GovUk.Frontend.AspNetCore.Testing.Tests;
 using Microsoft.AspNetCore.Html;
 
 namespace GovUk.Frontend.AspNetCore.Testing.NUnit.Tests;

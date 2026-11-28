@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(LibTfms)</TargetFrameworks>
+    <!-- xunit.v3 hosts the tests itself -->
+    <OutputType>Exe</OutputType>
+    <LangVersion>14.0</LangVersion>
+
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore.Testing.Xunit.v3\GovUk.Frontend.AspNetCore.Testing.Xunit.v3.csproj" />
+    <!-- TestApp and Render, shared with the other testing packages' test projects -->
+    <ProjectReference Include="..\GovUk.Frontend.AspNetCore.Testing.TestSupport\GovUk.Frontend.AspNetCore.Testing.TestSupport.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="GovUk.Frontend.AspNetCore.Testing.TestSupport" />
+    <!-- The package adds this through buildTransitive, which a ProjectReference doesn't import -->
+    <Using Include="GovUk.Frontend.AspNetCore.Testing.Xunit" />
+  </ItemGroup>
+
+</Project>

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFrameworks>$(LibTfms)</TargetFrameworks>
@@ -8,24 +8,21 @@
 
     <IsPackable>false</IsPackable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Hosts Razor Pages in TestApp/, so tests run over the markup the tag helpers render -->
-    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.14" />
     <PackageReference Include="xunit.v3" Version="4.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore\GovUk.Frontend.AspNetCore.csproj" />
     <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore.Testing\GovUk.Frontend.AspNetCore.Testing.csproj" />
-    <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore.Testing.Xunit.v3\GovUk.Frontend.AspNetCore.Testing.Xunit.v3.csproj" />
+    <!-- TestApp and Render, shared with the assertion packages' test projects -->
+    <ProjectReference Include="..\GovUk.Frontend.AspNetCore.Testing.TestSupport\GovUk.Frontend.AspNetCore.Testing.TestSupport.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The package adds this through buildTransitive, which a ProjectReference doesn't import -->
-    <Using Include="GovUk.Frontend.AspNetCore.Testing.Xunit" />
+    <Using Include="GovUk.Frontend.AspNetCore.Testing.TestSupport" />
   </ItemGroup>
 
 </Project>

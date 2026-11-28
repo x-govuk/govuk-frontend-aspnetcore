@@ -2,7 +2,7 @@ using AngleSharp.Html.Dom;
 using AngleSharp.Html.Parser;
 using GovUk.Frontend.AspNetCore.ComponentGeneration;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests;
+namespace GovUk.Frontend.AspNetCore.Testing.TestSupport;
 
 /// <summary>
 /// Renders components with the library's own generator, so the tests run over the markup apps actually get.

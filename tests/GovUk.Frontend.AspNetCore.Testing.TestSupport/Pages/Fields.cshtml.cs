@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests.Pages;
+namespace GovUk.Frontend.AspNetCore.Testing.TestSupport.Pages;
 
 /// <summary>
 /// A form with one of each field, bound with <c>for="…"</c>; <c>?errors=true</c> adds a model state error to each.

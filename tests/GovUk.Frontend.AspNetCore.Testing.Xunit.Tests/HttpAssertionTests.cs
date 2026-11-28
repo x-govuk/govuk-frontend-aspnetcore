@@ -1,8 +1,8 @@
 using System.Net;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests.Xunit;
+namespace GovUk.Frontend.AspNetCore.Testing.Xunit.Tests;
 
-public class HttpAssertionTests(TestApp app) : IClassFixture<TestApp>
+public class HttpAssertionTests(TestAppFixture app) : IClassFixture<TestAppFixture>
 {
     [Fact]
     public async Task HtmlResponseAsync_HtmlWithExpectedStatusCode_ReturnsDocument()

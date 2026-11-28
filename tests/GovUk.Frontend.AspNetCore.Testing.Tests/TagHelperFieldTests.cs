@@ -5,7 +5,7 @@ namespace GovUk.Frontend.AspNetCore.Testing.Tests;
 /// <summary>
 /// Reads fields rendered by the tag helpers, bound to a model with <c>for="…"</c>, as an app renders them.
 /// </summary>
-public class TagHelperFieldTests(TestApp app) : IClassFixture<TestApp>
+public class TagHelperFieldTests(TestAppFixture app) : IClassFixture<TestAppFixture>
 {
     [Fact]
     public async Task Fields_HaveLabelsAndValuesFromTheModel()

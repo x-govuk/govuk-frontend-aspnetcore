@@ -1,12 +1,16 @@
 using Microsoft.AspNetCore.TestHost;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests;
+namespace GovUk.Frontend.AspNetCore.Testing.TestSupport;
 
 /// <summary>
 /// Hosts the Razor Pages in <c>Pages/</c> on a <see cref="TestServer"/>, so tests can run over markup rendered by the
 /// tag helpers, bound to a model as an app would.
 /// </summary>
-public sealed class TestApp : IAsyncLifetime
+/// <remarks>
+/// This doesn't depend on a test framework. An xUnit project uses it as a fixture through a subclass that adds
+/// <c>IAsyncLifetime</c>, whose members this class already has.
+/// </remarks>
+public class TestApp : IAsyncDisposable
 {
     private WebApplication? _app;
 

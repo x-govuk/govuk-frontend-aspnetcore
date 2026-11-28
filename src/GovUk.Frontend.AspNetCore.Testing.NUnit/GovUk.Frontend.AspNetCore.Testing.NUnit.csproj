@@ -8,7 +8,7 @@
     <RootNamespace>GovUk.Frontend.AspNetCore.Testing.NUnit</RootNamespace>
     <PackageId>GovUk.Frontend.AspNetCore.Testing.NUnit</PackageId>
     <PackageTags>aspnetcore, testing, nunit, gds, gov.uk, x-govuk</PackageTags>
-    <Description>NUnit constraints for testing ASP.NET Core apps built with GovUk.Frontend.AspNetCore.</Description>
+    <Description>NUnit constraints for testing apps built with the GOV.UK design system.</Description>
   </PropertyGroup>
 
   <ItemGroup>

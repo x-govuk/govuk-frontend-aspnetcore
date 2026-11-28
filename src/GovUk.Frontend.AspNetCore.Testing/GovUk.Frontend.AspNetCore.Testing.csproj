@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>GovUk.Frontend.AspNetCore.Testing</PackageId>
     <PackageTags>aspnetcore, testing, gds, gov.uk, x-govuk</PackageTags>
-    <Description>Helpers for testing ASP.NET Core apps built with GovUk.Frontend.AspNetCore.</Description>
+    <Description>Helpers for testing apps built with the GOV.UK design system.</Description>
   </PropertyGroup>
 
   <ItemGroup>

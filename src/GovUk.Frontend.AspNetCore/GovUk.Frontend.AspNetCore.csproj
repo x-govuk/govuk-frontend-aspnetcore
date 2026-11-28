@@ -4,7 +4,7 @@
     <TargetFrameworks>$(LibTfms)</TargetFrameworks>
     <PackageId>GovUk.Frontend.AspNetCore</PackageId>
     <PackageTags>aspnetcore, taghelpers, gds, gov.uk, x-govuk</PackageTags>
-    <Description>ASP.NET Core integration for the GOV.UK Design system.</Description>
+    <Description>ASP.NET Core integration for the GOV.UK design system.</Description>
     <WarningsAsErrors>$(WarningsAsErrors);RS0030</WarningsAsErrors>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>

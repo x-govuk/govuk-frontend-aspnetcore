@@ -8,7 +8,7 @@
     <RootNamespace>GovUk.Frontend.AspNetCore.Testing.Xunit</RootNamespace>
     <PackageId>GovUk.Frontend.AspNetCore.Testing.Xunit.v3</PackageId>
     <PackageTags>aspnetcore, testing, xunit, gds, gov.uk, x-govuk</PackageTags>
-    <Description>xUnit v3 assertions for testing ASP.NET Core apps built with GovUk.Frontend.AspNetCore.</Description>
+    <Description>xUnit v3 assertions for testing apps built with the GOV.UK design system.</Description>
   </PropertyGroup>
 
   <ItemGroup>

@@ -84,21 +84,21 @@ Their messages can also use `{1}` for the limit, alongside `{0}` for the field's
 [CharacterCount(150, CountType = CharacterCountType.Words, ErrorMessage = "{0} must be {1} words or fewer")]
 ```
 
-#### Testing packages
+### Fixes
 
-New packages help test apps built with this library:
+- `<govuk-pagination>` with generated items now shows a skipped page instead of an ellipsis when the ellipsis would replace only that one page, as in the [guidance's examples](https://design-system.service.gov.uk/components/pagination/). For example, page 4 of 100 is now `1 2 3 [4] 5 … 100` rather than `1 … 3 [4] 5 … 100`.
+- `<govuk-date-input>` with neither `for` nor `name-prefix`, e.g. with a `name` on each item, no longer throws when it has an error message without `error-items`. All its items are shown with an error, as when the error doesn't come from model binding.
+
+## Testing 0.1.0
+
+The first release of the testing packages, which help test apps built with `GovUk.Frontend.AspNetCore`:
 
 - `GovUk.Frontend.AspNetCore.Testing` reads the components on a rendered page and submits forms over HTTP, with any test framework.
 - `GovUk.Frontend.AspNetCore.Testing.Xunit.v3` adds assertions to xUnit v3's `Assert`.
 - `GovUk.Frontend.AspNetCore.Testing.NUnit` adds constraints to NUnit's `Has` and `Is`.
 - `GovUk.Frontend.AspNetCore.Testing.Playwright` adds locators, actions and assertions for testing in a browser with Playwright.
 
-They're versioned separately from `GovUk.Frontend.AspNetCore`, starting at 0.1.0 while their API settles. See [Testing](docs/testing/README.md).
-
-### Fixes
-
-- `<govuk-pagination>` with generated items now shows a skipped page instead of an ellipsis when the ellipsis would replace only that one page, as in the [guidance's examples](https://design-system.service.gov.uk/components/pagination/). For example, page 4 of 100 is now `1 2 3 [4] 5 … 100` rather than `1 … 3 [4] 5 … 100`.
-- `<govuk-date-input>` with neither `for` nor `name-prefix`, e.g. with a `name` on each item, no longer throws when it has an error message without `error-items`. All its items are shown with an error, as when the error doesn't come from model binding.
+They're versioned separately from `GovUk.Frontend.AspNetCore`, and work with its 5.1.x and 6.x versions. See [Testing](docs/testing/README.md).
 
 ## 5.1.0
 

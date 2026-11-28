@@ -23,6 +23,7 @@ public class PackagingTests(PackageTestContext context)
     [Theory]
     [InlineData(PackageTestContext.TestingPackageId, PackageTestContext.LibraryPackageId)]
     [InlineData(PackageTestContext.XunitPackageId, PackageTestContext.TestingPackageId)]
+    [InlineData(PackageTestContext.NUnitPackageId, PackageTestContext.TestingPackageId)]
     public void TestingPackage_DependsOnExactlyTheSameVersionOfThisReposPackages(string packageId, string dependencyId)
     {
         // The helpers read the markup that one version of the library renders, so a consumer mustn't be able
@@ -72,6 +73,29 @@ public class PackagingTests(PackageTestContext context)
         using var package = OpenPackage(PackageTestContext.XunitPackageId);
 
         Assert.NotNull(package.GetEntry($"buildTransitive/{PackageTestContext.XunitPackageId}.props"));
+    }
+
+    [Fact]
+    public void NUnitPackage_DependsOnTheTestingPackageAndNUnitOnly()
+    {
+        var dependencies = ReadNuspec(PackageTestContext.NUnitPackageId).Descendants()
+            .Where(e => e.Name.LocalName == "dependency")
+            .GroupBy(e => e.Attribute("id")!.Value)
+            .OrderBy(g => g.Key, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal([PackageTestContext.TestingPackageId, "NUnit"], dependencies.Select(g => g.Key));
+
+        // The first NUnit 4 release, so a test project can use any NUnit 4 or 5 release.
+        Assert.All(dependencies[1], d => Assert.Equal("4.0.1", d.Attribute("version")?.Value));
+    }
+
+    [Fact]
+    public void NUnitPackage_HasBuildTransitiveProps()
+    {
+        using var package = OpenPackage(PackageTestContext.NUnitPackageId);
+
+        Assert.NotNull(package.GetEntry($"buildTransitive/{PackageTestContext.NUnitPackageId}.props"));
     }
 
     [Fact]

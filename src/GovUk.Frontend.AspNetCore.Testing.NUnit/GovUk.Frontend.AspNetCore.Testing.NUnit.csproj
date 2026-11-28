@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(LibTfms)</TargetFrameworks>
+    <!-- For extension members -->
+    <LangVersion>14.0</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>GovUk.Frontend.AspNetCore.Testing.NUnit</RootNamespace>
+    <PackageId>GovUk.Frontend.AspNetCore.Testing.NUnit</PackageId>
+    <PackageTags>aspnetcore, testing, nunit, gds, gov.uk, x-govuk</PackageTags>
+    <Description>NUnit constraints for testing ASP.NET Core apps built with GovUk.Frontend.AspNetCore.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <!-- Adds a global using for the constraints' namespace, so Has.ErrorSummaryContaining(...) etc. are found
+         wherever Has is, and registers the value formatters for the test assembly. -->
+    <None Include="buildTransitive\**" Pack="true" PackagePath="buildTransitive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The first NUnit 4 release, so a test project can use any NUnit 4 or 5 version. -->
+    <PackageReference Include="NUnit" Version="4.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GovUk.Frontend.AspNetCore.Testing\GovUk.Frontend.AspNetCore.Testing.csproj" />
+  </ItemGroup>
+
+</Project>

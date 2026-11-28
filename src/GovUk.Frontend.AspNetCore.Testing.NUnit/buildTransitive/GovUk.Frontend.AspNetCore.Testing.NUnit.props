@@ -1,0 +1,17 @@
+<Project>
+  <!-- The constraints are extension members on NUnit's Has and Is, so they're only found where their namespace is
+       imported. Remove this item in a project to opt out:
+       <Using Remove="GovUk.Frontend.AspNetCore.Testing.NUnit" /> -->
+  <ItemGroup>
+    <Using Include="GovUk.Frontend.AspNetCore.Testing.NUnit" />
+  </ItemGroup>
+
+  <!-- Registers value formatters for the whole test assembly, so documents, elements, fields and responses read well
+       in the failure messages of combined constraints, e.g. Has.Not.ErrorSummaryContaining(...). NUnit keeps
+       formatters per test context, which is why this is an assembly attribute rather than a module initializer.
+       Remove this item in a project to opt out:
+       <AssemblyAttribute Remove="GovUk.Frontend.AspNetCore.Testing.NUnit.GovUkValueFormattersAttribute" /> -->
+  <ItemGroup>
+    <AssemblyAttribute Include="GovUk.Frontend.AspNetCore.Testing.NUnit.GovUkValueFormattersAttribute" />
+  </ItemGroup>
+</Project>

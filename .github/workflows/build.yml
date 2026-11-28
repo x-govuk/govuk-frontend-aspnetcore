@@ -49,6 +49,7 @@ jobs:
         run: |
           just unit-tests --configuration Debug --no-build
           just testing-tests --configuration Debug --no-build
+          just testing-nunit-tests --configuration Debug --no-build
           just testing-playwright-tests --configuration Debug --no-build
           just integration-tests --configuration Debug --no-build
 
@@ -87,6 +88,7 @@ jobs:
         run: |
           just unit-tests --configuration Release --no-build
           just testing-tests --configuration Release --no-build
+          just testing-nunit-tests --configuration Release --no-build
           just testing-playwright-tests --configuration Release --no-build
           just integration-tests --configuration Release --no-build
 
@@ -104,6 +106,7 @@ jobs:
             src/GovUk.Frontend.AspNetCore/Package/README.md \
             src/GovUk.Frontend.AspNetCore.Testing/README.md \
             src/GovUk.Frontend.AspNetCore.Testing.Xunit.v3/README.md \
+            src/GovUk.Frontend.AspNetCore.Testing.NUnit/README.md \
             src/GovUk.Frontend.AspNetCore.Testing.Playwright/README.md
           do
             if ! grep -q "$ORIGINAL_URL" "$README_PATH"; then
@@ -145,6 +148,12 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           path: packages/GovUk.Frontend.AspNetCore.Testing.Xunit.v3.[0-9]*.nupkg
+          archive: false
+
+      - name: Publish GovUk.Frontend.AspNetCore.Testing.NUnit package
+        uses: actions/upload-artifact@v7
+        with:
+          path: packages/GovUk.Frontend.AspNetCore.Testing.NUnit.[0-9]*.nupkg
           archive: false
 
       - name: Publish GovUk.Frontend.AspNetCore.Testing.Playwright package

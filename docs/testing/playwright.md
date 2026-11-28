@@ -11,6 +11,8 @@ The package adds a global using for `GovUk.Frontend.AspNetCore.Testing.Playwrigh
 
 See [Testing](README.md) for which package to use and how versions work.
 
+To test your own app, run it on Kestrel with [`WebApplicationFactory`](https://learn.microsoft.com/aspnet/core/test/integration-tests) (`UseKestrel()`, from .NET 10) and set Playwright's `BaseURL` to its address, as the sample's [`JourneyApp`](../../samples/Samples.ApplyForALibraryCard.BrowserTests/JourneyApp.cs) does.
+
 ## Example
 
 ```cs

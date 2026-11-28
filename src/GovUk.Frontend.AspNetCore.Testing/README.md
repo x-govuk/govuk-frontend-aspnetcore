@@ -25,7 +25,7 @@ Found:    rows with the keys "Name", "Phone"
 
 For xUnit v3 assertions built on this package, use [GovUk.Frontend.AspNetCore.Testing.Xunit.v3](https://www.nuget.org/packages/GovUk.Frontend.AspNetCore.Testing.Xunit.v3).
 
-This package is versioned in lockstep with GovUk.Frontend.AspNetCore and depends on exactly the same version, since the helpers read the markup that version renders.
-Upgrade both packages together.
+This package is versioned in lockstep with GovUk.Frontend.AspNetCore, since the helpers read the markup that version renders.
+It doesn't depend on the library, so keep their versions the same.
 
 See the [testing package docs](https://github.com/x-govuk/govuk-frontend-aspnetcore/blob/main/docs/testing/testing.md) for every component, field and form helper.

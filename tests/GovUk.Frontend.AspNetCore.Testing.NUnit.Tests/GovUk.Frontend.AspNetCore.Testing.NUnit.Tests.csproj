@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore\GovUk.Frontend.AspNetCore.csproj" />
     <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore.Testing.NUnit\GovUk.Frontend.AspNetCore.Testing.NUnit.csproj" />
   </ItemGroup>
 

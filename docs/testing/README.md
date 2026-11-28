@@ -19,8 +19,8 @@ Which to reference:
 ## Versions
 
 Every package has the same version as `GovUk.Frontend.AspNetCore`, because the helpers find the markup that version renders.
-`GovUk.Frontend.AspNetCore.Testing`, `GovUk.Frontend.AspNetCore.Testing.Xunit.v3` and `GovUk.Frontend.AspNetCore.Testing.NUnit` depend on exactly that version of the library, so a mismatch is a restore error rather than a test that fails in a confusing way.
-`GovUk.Frontend.AspNetCore.Testing.Playwright` doesn't depend on the library, so it can test an app that's already deployed, but you should still keep its version the same as the app's.
+None of them depend on the library, since they only read HTML, so keep their versions the same as the app's.
+`GovUk.Frontend.AspNetCore.Testing.Xunit.v3` and `GovUk.Frontend.AspNetCore.Testing.NUnit` depend on exactly the same version of `GovUk.Frontend.AspNetCore.Testing`.
 
 The packages need C# 14, the default for .NET 10.
 

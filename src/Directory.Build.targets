@@ -1,7 +1,7 @@
 <Project>
   <!-- A shipping package depends on the exact version of each package it references from this repo, e.g.
-       GovUk.Frontend.AspNetCore.Testing 5.3.0 depends on GovUk.Frontend.AspNetCore [5.3.0]. The testing
-       helpers read the markup that one version of the library renders, so a looser range would let a
+       GovUk.Frontend.AspNetCore.Testing.Xunit.v3 5.3.0 depends on GovUk.Frontend.AspNetCore.Testing [5.3.0].
+       The xUnit and NUnit packages use the testing package's internals, so a looser range would let a
        consumer upgrade one without the other; with this, NuGet warns (NU1608) instead.
 
        Metadata on the ProjectReference itself is ignored: pack reads the version from project.assets.json

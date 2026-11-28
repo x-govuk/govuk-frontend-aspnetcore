@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/GovUk.Frontend.AspNetCore.Docs/GovUk.Frontend.AspNetCore.Docs.csproj" />
+    <Project Path="src/GovUk.Frontend.AspNetCore.Testing.NUnit/GovUk.Frontend.AspNetCore.Testing.NUnit.csproj" />
+    <Project Path="src/GovUk.Frontend.AspNetCore.Testing.Playwright/GovUk.Frontend.AspNetCore.Testing.Playwright.csproj" />
+    <Project Path="src/GovUk.Frontend.AspNetCore.Testing.Xunit.v3/GovUk.Frontend.AspNetCore.Testing.Xunit.v3.csproj" />
+    <Project Path="src/GovUk.Frontend.AspNetCore.Testing/GovUk.Frontend.AspNetCore.Testing.csproj" />
+    <Project Path="src/GovUk.Frontend.AspNetCore/GovUk.Frontend.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GovUk.Frontend.AspNetCore.IntegrationTests/GovUk.Frontend.AspNetCore.IntegrationTests.csproj" />
+    <Project Path="tests/GovUk.Frontend.AspNetCore.PackageTests/GovUk.Frontend.AspNetCore.PackageTests.csproj" />
+    <Project Path="tests/GovUk.FrontEnd.AspNetCore.TestCommon/GovUk.FrontEnd.AspNetCore.TestCommon.csproj" />
+    <Project Path="tests/GovUk.Frontend.AspNetCore.Testing.NUnit.Tests/GovUk.Frontend.AspNetCore.Testing.NUnit.Tests.csproj" />
+    <Project Path="tests/GovUk.Frontend.AspNetCore.Testing.Playwright.Tests/GovUk.Frontend.AspNetCore.Testing.Playwright.Tests.csproj" />
+    <Project Path="tests/GovUk.Frontend.AspNetCore.Testing.Tests/GovUk.Frontend.AspNetCore.Testing.Tests.csproj" />
+    <Project Path="tests/GovUk.Frontend.AspNetCore.Testing.TestSupport/GovUk.Frontend.AspNetCore.Testing.TestSupport.csproj" />
+    <Project Path="tests/GovUk.Frontend.AspNetCore.Testing.Xunit.Tests/GovUk.Frontend.AspNetCore.Testing.Xunit.Tests.csproj" />
+    <Project Path="tests/GovUk.Frontend.AspNetCore.Tests/GovUk.Frontend.AspNetCore.Tests.csproj" />
+  </Folder>
+</Solution>

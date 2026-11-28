@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="../global.json" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Project Path="Samples.ApplyForALibraryCard.BrowserTests/Samples.ApplyForALibraryCard.BrowserTests.csproj" />
+  <Project Path="Samples.ApplyForALibraryCard.Tests/Samples.ApplyForALibraryCard.Tests.csproj" />
+  <Project Path="Samples.ApplyForALibraryCard/Samples.ApplyForALibraryCard.csproj" />
+  <Project Path="Samples.DateInput/Samples.DateInput.csproj" />
+  <Project Path="Samples.MvcStarter/Samples.MvcStarter.csproj" />
+  <Project Path="Samples.Sass/Samples.Sass.csproj" />
+</Solution>

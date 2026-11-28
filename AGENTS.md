@@ -24,7 +24,7 @@ just package-tests          # packs the library and builds throwaway projects ag
 just test                   # all of them
 just pack                   # packs every shipping project to ./packages
 just docs                   # run the docs app; `just publish-docs` regenerates docs/
-just build-samples          # packs, then builds samples/Samples.sln against the package
+just build-samples          # packs, then builds samples/Samples.slnx against the package
 ```
 
 Tests use xUnit v3 on Microsoft.Testing.Platform (see `global.json`), so filters are MTP-style and arguments pass straight through `just`:

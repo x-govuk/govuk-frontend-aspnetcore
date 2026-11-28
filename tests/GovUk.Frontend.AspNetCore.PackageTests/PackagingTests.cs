@@ -5,7 +5,7 @@ using GovUk.Frontend.AspNetCore.PackageTests.Infrastructure;
 namespace GovUk.Frontend.AspNetCore.PackageTests;
 
 /// <summary>
-/// The metadata of every package this repo ships, and the lockstep versioning between them.
+/// The metadata of every package this repo ships, and the versioning between them.
 /// </summary>
 public class PackagingTests(PackageTestContext context)
 {
@@ -13,11 +13,11 @@ public class PackagingTests(PackageTestContext context)
 
     public static TheoryData<string> TestingPackageIds => [.. PackageTestContext.TestingPackageIds];
 
-    [Theory]
-    [MemberData(nameof(TestingPackageIds))]
-    public void TestingPackage_HasTheLibrarysVersion(string packageId)
+    [Fact]
+    public void TestingPackages_ShareOneVersion()
     {
-        Assert.Equal(context.PackageVersion, context.TestingPackageVersions[packageId]);
+        // From the testing-v tags, separate from the library's.
+        Assert.Single(context.TestingPackageVersions.Values.Distinct());
     }
 
     [Theory]
@@ -34,7 +34,9 @@ public class PackagingTests(PackageTestContext context)
             .ToArray();
 
         Assert.NotEmpty(dependencies);
-        Assert.All(dependencies, d => Assert.Equal($"[{context.PackageVersion}]", d.Attribute("version")?.Value));
+        Assert.All(dependencies, d => Assert.Equal(
+            $"[{context.GetPackageVersion(PackageTestContext.TestingPackageId)}]",
+            d.Attribute("version")?.Value));
     }
 
     [Theory]
@@ -156,10 +158,7 @@ public class PackagingTests(PackageTestContext context)
     }
 
     private ZipArchive OpenPackage(string packageId) =>
-        ZipFile.OpenRead(context.GetPackagePath(packageId, GetVersion(packageId)));
-
-    private string GetVersion(string packageId) =>
-        context.TestingPackageVersions.TryGetValue(packageId, out var version) ? version : context.PackageVersion;
+        ZipFile.OpenRead(context.GetPackagePath(packageId, context.GetPackageVersion(packageId)));
 
     private XDocument ReadNuspec(string packageId)
     {

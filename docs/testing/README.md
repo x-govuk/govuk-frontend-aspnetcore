@@ -18,9 +18,13 @@ Which to reference:
 
 ## Versions
 
-Every package has the same version as `GovUk.Frontend.AspNetCore`, because the helpers find the markup that version renders.
-None of them depend on the library, since they only read HTML, so keep their versions the same as the app's.
-`GovUk.Frontend.AspNetCore.Testing.Xunit.v3` and `GovUk.Frontend.AspNetCore.Testing.NUnit` depend on exactly the same version of `GovUk.Frontend.AspNetCore.Testing`.
+The testing packages share one version, separate from `GovUk.Frontend.AspNetCore`'s.
+They don't depend on the library, since they only read the HTML your app renders, so they work with any version that renders the same GOV.UK Frontend markup.
+`GovUk.Frontend.AspNetCore.Testing.Xunit.v3` and `GovUk.Frontend.AspNetCore.Testing.NUnit` depend on exactly the same version of `GovUk.Frontend.AspNetCore.Testing`, so upgrade the testing packages together.
+
+| Testing packages | GovUk.Frontend.AspNetCore | GOV.UK Frontend |
+| ---------------- | ------------------------- | --------------- |
+| 0.1.x            | 6.x                       | 6.x             |
 
 The packages need C# 14, the default for .NET 10.
 

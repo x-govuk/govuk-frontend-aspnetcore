@@ -264,9 +264,8 @@ public sealed class FixtureProject
     {
         var scenarioProperties = RenderProperties(properties, "    ");
 
-        // Every package from this repo has the same version.
         var additionalPackageReferences = string.Concat(additionalPackageIds.Select(id =>
-            $"    <PackageReference Include=\"{id}\" Version=\"{_context.PackageVersion}\" />\n"));
+            $"    <PackageReference Include=\"{id}\" Version=\"{_context.GetPackageVersion(id)}\" />\n"));
 
         // The scenario's properties go in the project body, where a consumer would put them; passing them
         // as global properties on the command line evaluates differently.

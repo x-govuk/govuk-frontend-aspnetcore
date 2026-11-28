@@ -21,7 +21,7 @@ public sealed class PackageTestContext : IDisposable
     public const string NUnitPackageId = "GovUk.Frontend.AspNetCore.Testing.NUnit";
     public const string PlaywrightPackageId = "GovUk.Frontend.AspNetCore.Testing.Playwright";
 
-    /// <summary>The packages that ship alongside the library, in lockstep with it.</summary>
+    /// <summary>The testing packages, which share one version, separate from the library's.</summary>
     public static readonly string[] TestingPackageIds = [TestingPackageId, XunitPackageId, NUnitPackageId, PlaywrightPackageId];
 
     private bool _disposed;
@@ -51,12 +51,11 @@ public sealed class PackageTestContext : IDisposable
     /// <summary>The folder feed containing the freshly packed package under test.</summary>
     public string PackageFeed { get; }
 
-    /// <summary>The version of the freshly packed package under test.</summary>
+    /// <summary>The version of the freshly packed library package.</summary>
     public string PackageVersion { get; }
 
     /// <summary>
-    /// The versions of the freshly packed testing packages, by package ID, which should all match
-    /// <see cref="PackageVersion"/>.
+    /// The versions of the freshly packed testing packages, by package ID, which should all be the same.
     /// </summary>
     public IReadOnlyDictionary<string, string> TestingPackageVersions { get; }
 
@@ -95,6 +94,10 @@ public sealed class PackageTestContext : IDisposable
 
         TryDeleteDirectory(SandboxDirectory);
     }
+
+    /// <summary>Gets the version of the freshly packed package <paramref name="packageId"/>.</summary>
+    public string GetPackageVersion(string packageId) =>
+        TestingPackageVersions.TryGetValue(packageId, out var version) ? version : PackageVersion;
 
     /// <summary>Gets the path to the packed <c>.nupkg</c> for <paramref name="packageId"/> in the feed.</summary>
     public string GetPackagePath(string packageId, string version) =>

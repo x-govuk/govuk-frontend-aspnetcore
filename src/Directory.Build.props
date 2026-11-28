@@ -17,11 +17,6 @@
     <RepositoryUrl>https://github.com/x-govuk/govuk-frontend-aspnetcore</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
 
-    <!-- Every package gets the same version, from the same tags. The testing packages depend on the markup a
-         given version of the library renders, so they're versioned in lockstep with it; see
-         Directory.Build.targets for the matching dependency range. -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
-    <MinVerMinimumMajorMinor>6.0</MinVerMinimumMajorMinor>
     <MinVerDefaultPreReleaseIdentifiers>pre.0</MinVerDefaultPreReleaseIdentifiers>
 
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
@@ -33,6 +28,24 @@
 
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AnalysisMode>All</AnalysisMode>
+  </PropertyGroup>
+
+  <!-- Two version lines, each from its own tags: the library (v6.0.0) and the testing packages (testing-v0.1.0).
+       The testing packages don't reference the library, since they only read HTML, so they release on their own
+       schedule. They share one version between them, because the xUnit package uses the testing package's
+       internals; see Directory.Build.targets for the matching dependency range. -->
+  <PropertyGroup Condition="'$(IsShippingProject)' == 'true'">
+    <IsTestingPackage Condition="'$(IsTestingPackage)' == '' and $(MSBuildProjectName.StartsWith('GovUk.Frontend.AspNetCore.Testing'))">true</IsTestingPackage>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsShippingProject)' == 'true' and '$(IsTestingPackage)' != 'true'">
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>6.0</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IsTestingPackage)' == 'true'">
+    <MinVerTagPrefix>testing-v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsShippingProject)' == 'true'">

@@ -24,7 +24,7 @@ They don't depend on the library, since they only read the HTML your app renders
 
 | Testing packages | GovUk.Frontend.AspNetCore | GOV.UK Frontend |
 | ---------------- | ------------------------- | --------------- |
-| 0.1.x            | 6.x                       | 6.x             |
+| 0.1.x            | 5.1.x, 6.x                | 6.x             |
 
 The packages need C# 14, the default for .NET 10.
 

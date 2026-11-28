@@ -21,17 +21,16 @@ public class PackagingTests(PackageTestContext context)
     }
 
     [Theory]
-    [InlineData(PackageTestContext.TestingPackageId, PackageTestContext.LibraryPackageId)]
-    [InlineData(PackageTestContext.XunitPackageId, PackageTestContext.TestingPackageId)]
-    [InlineData(PackageTestContext.NUnitPackageId, PackageTestContext.TestingPackageId)]
-    public void TestingPackage_DependsOnExactlyTheSameVersionOfThisReposPackages(string packageId, string dependencyId)
+    [InlineData(PackageTestContext.XunitPackageId)]
+    [InlineData(PackageTestContext.NUnitPackageId)]
+    public void AssertionsPackage_DependsOnExactlyTheSameVersionOfTheTestingPackage(string packageId)
     {
-        // The helpers read the markup that one version of the library renders, so a consumer mustn't be able
-        // to resolve a different one without NuGet warning about it.
+        // The assertions use the testing package's internals, so a consumer mustn't be able to resolve a
+        // different version without NuGet warning about it.
         var nuspec = ReadNuspec(packageId);
 
         var dependencies = nuspec.Descendants()
-            .Where(e => e.Name.LocalName == "dependency" && e.Attribute("id")?.Value == dependencyId)
+            .Where(e => e.Name.LocalName == "dependency" && e.Attribute("id")?.Value == PackageTestContext.TestingPackageId)
             .ToArray();
 
         Assert.NotEmpty(dependencies);
@@ -52,6 +51,27 @@ public class PackagingTests(PackageTestContext context)
             Assert.NotNull(libraryValue);
             Assert.Equal(libraryValue, GetMetadata(testing, element));
         }
+    }
+
+    [Fact]
+    public void TestingPackage_DependsOnAngleSharpAndAspNetCoreOnly()
+    {
+        // Not the library: the helpers only read HTML.
+        var nuspec = ReadNuspec(PackageTestContext.TestingPackageId);
+
+        var dependencyIds = nuspec.Descendants()
+            .Where(e => e.Name.LocalName == "dependency")
+            .Select(e => e.Attribute("id")!.Value)
+            .Distinct()
+            .Order(StringComparer.Ordinal);
+
+        var frameworkReferences = nuspec.Descendants()
+            .Where(e => e.Name.LocalName == "frameworkReference")
+            .Select(e => e.Attribute("name")!.Value)
+            .Distinct();
+
+        Assert.Equal(["AngleSharp"], dependencyIds);
+        Assert.Equal(["Microsoft.AspNetCore.App"], frameworkReferences);
     }
 
     [Fact]

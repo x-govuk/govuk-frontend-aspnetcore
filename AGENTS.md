@@ -68,7 +68,7 @@ The build downloads `govuk-frontend@$(GovUkFrontendVersion)` into `lib/govuk-fro
 
 ### Testing packages
 
-`GovUk.Frontend.AspNetCore.Testing` (issue #626) ships helpers for testing apps built with the library. Every shipping project under `src/` gets its package metadata, MinVer settings and analyzers from `src/Directory.Build.props` (the docs app is excluded), so all packages share one version. `src/Directory.Build.targets` pins each `ProjectReference` dependency to that exact version (`[x.y.z]`), because the helpers depend on the markup that version renders; `PackagingTests` in `PackageTests` checks the packed nuspec. A new shipping project needs adding to `just pack`, the README link step in CI and the `PackLibraryUnderTest` target.
+`GovUk.Frontend.AspNetCore.Testing` (issue #626) ships helpers for testing apps built with the library. Every shipping project under `src/` gets its package metadata, MinVer settings and analyzers from `src/Directory.Build.props` (the docs app is excluded), so all packages share one version. The testing packages don't reference the library: they only read HTML. `src/Directory.Build.targets` pins each `ProjectReference` dependency between shipping projects to the exact version (`[x.y.z]`), because Xunit.v3 and NUnit use Testing's internals; `PackagingTests` in `PackageTests` checks the packed nuspec. A new shipping project needs adding to `just pack`, the README link step in CI and the `PackLibraryUnderTest` target.
 
 ### Docs
 

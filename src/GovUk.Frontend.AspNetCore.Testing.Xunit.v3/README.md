@@ -23,7 +23,7 @@ Calling them as `Assert.X(...)` needs C# 14, the default for `net10.0`. On older
 
 The package adds a global using for `GovUk.Frontend.AspNetCore.Testing.Xunit`. To opt out, add `<Using Remove="GovUk.Frontend.AspNetCore.Testing.Xunit" />` to an `ItemGroup` in your project file.
 
-This package is versioned in lockstep with GovUk.Frontend.AspNetCore and GovUk.Frontend.AspNetCore.Testing and depends on exactly the same version, since the assertions read the markup that version renders.
-Upgrade all the packages together.
+This package is versioned in lockstep with GovUk.Frontend.AspNetCore, since the assertions read the markup that version renders, and depends on exactly the same version of GovUk.Frontend.AspNetCore.Testing.
+It doesn't depend on the library, so keep their versions the same.
 
 See the [xUnit assertions docs](https://github.com/x-govuk/govuk-frontend-aspnetcore/blob/main/docs/testing/xunit.md) for every assertion.

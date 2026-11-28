@@ -68,7 +68,7 @@ The build downloads `govuk-frontend@$(GovUkFrontendVersion)` into `lib/govuk-fro
 
 ### Testing packages
 
-`GovUk.Frontend.AspNetCore.Testing` (issue #626) ships helpers for testing apps built with the library. Every shipping project under `src/` gets its package metadata, MinVer settings and analyzers from `src/Directory.Build.props` (the docs app is excluded), so all packages share one version. The testing packages don't reference the library: they only read HTML. `src/Directory.Build.targets` pins each `ProjectReference` dependency between shipping projects to the exact version (`[x.y.z]`), because Xunit.v3 and NUnit use Testing's internals; `PackagingTests` in `PackageTests` checks the packed nuspec. A new shipping project needs adding to `just pack`, the README link step in CI and the `PackLibraryUnderTest` target.
+`GovUk.Frontend.AspNetCore.Testing` (issue #626) ships helpers for testing apps built with the library. Every shipping project under `src/` gets its package metadata, MinVer settings and analyzers from `src/Directory.Build.props` (the docs app is excluded). The testing packages (`GovUk.Frontend.AspNetCore.Testing*`) don't reference the library, since they only read HTML, and have their own version line from `testing-v`-prefixed tags; the library's tags are `v`-prefixed. Pushing a tag publishes only that line's packages. The testing packages share one version, and `src/Directory.Build.targets` pins each `ProjectReference` dependency between them to the exact version (`[x.y.z]`), because Xunit.v3 and NUnit use Testing's internals; `PackagingTests` in `PackageTests` checks the packed nuspec. Keep the compatibility table in `docs/testing/README.md` up to date when either line has a new major version (or, while the testing packages are 0.x, a new minor version). A new shipping project needs adding to `just pack`, the README link step and the release step in CI, and the `PackLibraryUnderTest` target.
 
 ### Docs
 
@@ -76,6 +76,6 @@ The build downloads `govuk-frontend@$(GovUkFrontendVersion)` into `lib/govuk-fro
 
 ## Conventions
 
-- User-visible changes get an entry under `## Unreleased` in `CHANGELOG.md`.
+- User-visible changes get an entry under `## Unreleased` in `CHANGELOG.md`, including changes to the testing packages; say which package an entry is for.
 - `InternalsVisibleTo` covers the test and docs projects, so test helpers can use internals.
 - `.cshtml`/`.razor` files are UTF-8 with BOM (`.editorconfig`).

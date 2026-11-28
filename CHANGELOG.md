@@ -93,7 +93,7 @@ New packages help test apps built with this library:
 - `GovUk.Frontend.AspNetCore.Testing.NUnit` adds constraints to NUnit's `Has` and `Is`.
 - `GovUk.Frontend.AspNetCore.Testing.Playwright` adds locators, actions and assertions for testing in a browser with Playwright.
 
-They're versioned in lockstep with `GovUk.Frontend.AspNetCore`. See [Testing](docs/testing/README.md).
+They're versioned separately from `GovUk.Frontend.AspNetCore`, starting at 0.1.0 while their API settles. See [Testing](docs/testing/README.md).
 
 ### Fixes
 

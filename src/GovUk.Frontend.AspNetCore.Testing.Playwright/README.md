@@ -20,7 +20,7 @@ Each locator is precise enough for Playwright's own matchers to give useful fail
 
 The package adds a global using for `GovUk.Frontend.AspNetCore.Testing.Playwright`. To opt out, add `<Using Remove="GovUk.Frontend.AspNetCore.Testing.Playwright" />` to an `ItemGroup` in your project file.
 
-This package is versioned in lockstep with GovUk.Frontend.AspNetCore, since the locators find the markup that version renders.
-Upgrade the packages together.
+This package doesn't depend on GovUk.Frontend.AspNetCore: the locators only find the HTML your app renders, and it's versioned separately.
+See [Versions](https://github.com/x-govuk/govuk-frontend-aspnetcore/blob/main/docs/testing/README.md#versions) for which versions of GovUk.Frontend.AspNetCore it supports.
 
 See the [Playwright docs](https://github.com/x-govuk/govuk-frontend-aspnetcore/blob/main/docs/testing/playwright.md) for every locator, action and assertion.

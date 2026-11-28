@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!-- What the testing packages' test projects share: TestApp, which hosts the Razor Pages in Pages/ on a TestServer,
+       and Render, which renders components through the library's own generator. It doesn't depend on a test
+       framework, so both the xUnit and the NUnit test projects can use it. -->
+
+  <PropertyGroup>
+    <TargetFrameworks>$(LibTfms)</TargetFrameworks>
+    <LangVersion>14.0</LangVersion>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The implicit usings of Microsoft.NET.Sdk.Web, which a Razor class library doesn't get -->
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.AspNetCore.Hosting" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Routing" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Render takes the library's internal DefaultComponentGenerator, so it's internal too -->
+    <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.Testing.Tests" />
+    <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.Testing.Xunit.Tests" />
+    <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.Testing.NUnit.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore.Testing\GovUk.Frontend.AspNetCore.Testing.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests.Pages;
+namespace GovUk.Frontend.AspNetCore.Testing.TestSupport.Pages;
 
 public enum ContactMethod
 {

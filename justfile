@@ -34,7 +34,7 @@ _clear-samples-package-cache:
   @dotnet pwsh -f Remove-CachedPackages.ps1
 
 # Run the tests
-test *ARGS: (unit-tests ARGS) (testing-tests ARGS) (testing-nunit-tests ARGS) (testing-playwright-tests ARGS) (integration-tests ARGS) (package-tests ARGS)
+test *ARGS: (unit-tests ARGS) (testing-tests ARGS) (testing-xunit-tests ARGS) (testing-nunit-tests ARGS) (testing-playwright-tests ARGS) (integration-tests ARGS) (package-tests ARGS)
 
 # Run the unit tests
 unit-tests *ARGS:
@@ -43,6 +43,10 @@ unit-tests *ARGS:
 # Run the tests for the testing packages
 testing-tests *ARGS:
   @dotnet test --project tests/GovUk.Frontend.AspNetCore.Testing.Tests/GovUk.Frontend.AspNetCore.Testing.Tests.csproj {{ARGS}}
+
+# Run the tests for the xUnit testing package
+testing-xunit-tests *ARGS:
+  @dotnet test --project tests/GovUk.Frontend.AspNetCore.Testing.Xunit.Tests/GovUk.Frontend.AspNetCore.Testing.Xunit.Tests.csproj {{ARGS}}
 
 # Run the tests for the NUnit testing package
 testing-nunit-tests *ARGS:

@@ -2,7 +2,7 @@ using AngleSharp.Html.Dom;
 using GovUk.Frontend.AspNetCore.ComponentGeneration;
 using Microsoft.AspNetCore.Html;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests.Xunit;
+namespace GovUk.Frontend.AspNetCore.Testing.Xunit.Tests;
 
 public class NotificationBannerAssertionTests
 {

@@ -63,7 +63,9 @@
     <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.ConformanceTests" />
     <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.IntegrationTests" />
     <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.Testing.Tests" />
+    <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.Testing.Xunit.Tests" />
     <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.Testing.NUnit.Tests" />
+    <InternalsVisibleTo Include="GovUk.Frontend.AspNetCore.Testing.TestSupport" />
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 

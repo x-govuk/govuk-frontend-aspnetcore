@@ -1,9 +1,9 @@
 using AngleSharp.Html.Dom;
 using GovUk.Frontend.AspNetCore.ComponentGeneration;
 
-namespace GovUk.Frontend.AspNetCore.Testing.Tests.Xunit;
+namespace GovUk.Frontend.AspNetCore.Testing.Xunit.Tests;
 
-public class FieldAssertionTests(TestApp app) : IClassFixture<TestApp>
+public class FieldAssertionTests(TestAppFixture app) : IClassFixture<TestAppFixture>
 {
     [Fact]
     public async Task FieldHasError_ErrorMatches_ReturnsField()

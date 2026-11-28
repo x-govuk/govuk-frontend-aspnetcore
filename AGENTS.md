@@ -16,6 +16,7 @@ just build
 just format                 # dotnet format; CI runs `just format --verify-no-changes`
 just unit-tests             # tests/GovUk.Frontend.AspNetCore.Tests
 just testing-tests          # tests/GovUk.Frontend.AspNetCore.Testing.Tests
+just testing-xunit-tests    # tests/GovUk.Frontend.AspNetCore.Testing.Xunit.Tests
 just testing-nunit-tests    # tests/GovUk.Frontend.AspNetCore.Testing.NUnit.Tests (NUnit, not xUnit)
 just testing-playwright-tests  # tests/GovUk.Frontend.AspNetCore.Testing.Playwright.Tests (browser); run `just install-playwright` once first
 just integration-tests      # Playwright browser tests; run `just install-playwright` once first

@@ -7,7 +7,7 @@ namespace GovUk.Frontend.AspNetCore.Testing.Tests;
 /// <summary>
 /// Submits forms to the test app, both directly and from a page, and follows redirects.
 /// </summary>
-public class SubmissionTests(TestApp app) : IClassFixture<TestApp>
+public class SubmissionTests(TestAppFixture app) : IClassFixture<TestAppFixture>
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
@@ -21,7 +21,7 @@ public class SubmissionTests(TestApp app) : IClassFixture<TestApp>
             { "Name", "Sarah Philips" },
             { "DateOfBirth", new DateOnly(2000, 3, 27) },
             { "Nationality", ["british", "irish"] },
-            { "Contact", Pages.ContactMethod.Email },
+            { "Contact", TestSupport.Pages.ContactMethod.Email },
             { "Agree", true },
             { "Amount", 12.5m },
         };

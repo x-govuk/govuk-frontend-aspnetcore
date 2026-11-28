@@ -90,6 +90,7 @@ New packages help test apps built with this library:
 
 - `GovUk.Frontend.AspNetCore.Testing` reads the components on a rendered page and submits forms over HTTP, with any test framework.
 - `GovUk.Frontend.AspNetCore.Testing.Xunit.v3` adds assertions to xUnit v3's `Assert`.
+- `GovUk.Frontend.AspNetCore.Testing.NUnit` adds constraints to NUnit's `Has` and `Is`.
 - `GovUk.Frontend.AspNetCore.Testing.Playwright` adds locators, actions and assertions for testing in a browser with Playwright.
 
 They're versioned in lockstep with `GovUk.Frontend.AspNetCore`. See [Testing](docs/testing/README.md).

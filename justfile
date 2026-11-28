@@ -34,7 +34,7 @@ _clear-samples-package-cache:
   @dotnet pwsh -f Remove-CachedPackages.ps1
 
 # Run the tests
-test *ARGS: (unit-tests ARGS) (testing-tests ARGS) (testing-playwright-tests ARGS) (integration-tests ARGS) (package-tests ARGS)
+test *ARGS: (unit-tests ARGS) (testing-tests ARGS) (testing-nunit-tests ARGS) (testing-playwright-tests ARGS) (integration-tests ARGS) (package-tests ARGS)
 
 # Run the unit tests
 unit-tests *ARGS:
@@ -43,6 +43,10 @@ unit-tests *ARGS:
 # Run the tests for the testing packages
 testing-tests *ARGS:
   @dotnet test --project tests/GovUk.Frontend.AspNetCore.Testing.Tests/GovUk.Frontend.AspNetCore.Testing.Tests.csproj {{ARGS}}
+
+# Run the tests for the NUnit testing package
+testing-nunit-tests *ARGS:
+  @dotnet test --project tests/GovUk.Frontend.AspNetCore.Testing.NUnit.Tests/GovUk.Frontend.AspNetCore.Testing.NUnit.Tests.csproj {{ARGS}}
 
 # Run the tests for the Playwright testing package; run `just install-playwright` once first
 testing-playwright-tests *ARGS:
@@ -66,6 +70,7 @@ pack *ARGS:
   @dotnet pack src/GovUk.Frontend.AspNetCore/ {{ARGS}}
   @dotnet pack src/GovUk.Frontend.AspNetCore.Testing/ {{ARGS}}
   @dotnet pack src/GovUk.Frontend.AspNetCore.Testing.Xunit.v3/ {{ARGS}}
+  @dotnet pack src/GovUk.Frontend.AspNetCore.Testing.NUnit/ {{ARGS}}
   @dotnet pack src/GovUk.Frontend.AspNetCore.Testing.Playwright/ {{ARGS}}
 
 # Run the docs app

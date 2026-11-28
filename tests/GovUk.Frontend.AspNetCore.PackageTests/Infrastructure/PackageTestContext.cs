@@ -18,10 +18,11 @@ public sealed class PackageTestContext : IDisposable
     public const string LibraryPackageId = "GovUk.Frontend.AspNetCore";
     public const string TestingPackageId = "GovUk.Frontend.AspNetCore.Testing";
     public const string XunitPackageId = "GovUk.Frontend.AspNetCore.Testing.Xunit.v3";
+    public const string NUnitPackageId = "GovUk.Frontend.AspNetCore.Testing.NUnit";
     public const string PlaywrightPackageId = "GovUk.Frontend.AspNetCore.Testing.Playwright";
 
     /// <summary>The packages that ship alongside the library, in lockstep with it.</summary>
-    public static readonly string[] TestingPackageIds = [TestingPackageId, XunitPackageId, PlaywrightPackageId];
+    public static readonly string[] TestingPackageIds = [TestingPackageId, XunitPackageId, NUnitPackageId, PlaywrightPackageId];
 
     private bool _disposed;
 

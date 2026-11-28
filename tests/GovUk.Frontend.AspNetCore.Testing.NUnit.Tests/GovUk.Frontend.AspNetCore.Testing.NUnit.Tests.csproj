@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(LibTfms)</TargetFrameworks>
+    <!-- NUnit's runner hosts the tests itself, on Microsoft.Testing.Platform -->
+    <OutputType>Exe</OutputType>
+    <EnableNUnitRunner>true</EnableNUnitRunner>
+    <LangVersion>14.0</LangVersion>
+
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The latest NUnit, although the package is built against NUnit 4.0.1, to check it runs on both -->
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GovUk.Frontend.AspNetCore.Testing.NUnit\GovUk.Frontend.AspNetCore.Testing.NUnit.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Renders components through the library's own generator, as the core package's tests do -->
+    <Compile Include="..\GovUk.Frontend.AspNetCore.Testing.Tests\Render.cs" Link="Render.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Directory.Build.props adds xUnit's namespace to every test project -->
+    <Using Remove="Xunit" />
+    <Using Include="NUnit.Framework" />
+    <!-- The package adds these through buildTransitive, which a ProjectReference doesn't import -->
+    <Using Include="GovUk.Frontend.AspNetCore.Testing.NUnit" />
+    <AssemblyAttribute Include="GovUk.Frontend.AspNetCore.Testing.NUnit.GovUkValueFormattersAttribute" />
+  </ItemGroup>
+
+</Project>

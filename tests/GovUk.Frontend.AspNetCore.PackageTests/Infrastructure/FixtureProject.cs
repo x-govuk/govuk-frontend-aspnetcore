@@ -99,6 +99,25 @@ public sealed class FixtureProject
             targetFrameworks: null,
             additionalPackageIds: [PackageTestContext.PlaywrightPackageId]);
 
+    /// <summary>
+    /// Creates a class library of tests that references the NUnit constraints package, with the sources in
+    /// <c>Fixtures/NUnitTests</c>.
+    /// </summary>
+    /// <inheritdoc cref="CreateWebApp" />
+    public static FixtureProject CreateNUnitTestLibrary(
+        PackageTestContext context,
+        string name,
+        IReadOnlyDictionary<string, string>? properties = null) =>
+        Create(
+            context,
+            name,
+            "Microsoft.NET.Sdk",
+            "NUnitTests",
+            properties,
+            directoryBuildProperties: null,
+            targetFrameworks: null,
+            additionalPackageIds: [PackageTestContext.NUnitPackageId]);
+
     private static FixtureProject Create(
         PackageTestContext context,
         string name,

@@ -24,7 +24,7 @@
     <!-- Deliberately no reference to the library or to GovUk.Frontend.AspNetCore.Testing: browser tests may run
          against a deployed app, and nothing here needs ASP.NET Core. It still shares the testing packages'
          version. -->
-    <PackageReference Include="Microsoft.Playwright" Version="1.62.0" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
   </ItemGroup>
 
 </Project>

@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <!-- The assertions library alone: no dependency on the xUnit runner. -->
-    <PackageReference Include="xunit.v3.assert" Version="3.2.2" />
+    <PackageReference Include="xunit.v3.assert" Version="4.0.3" />
   </ItemGroup>
 
   <ItemGroup>

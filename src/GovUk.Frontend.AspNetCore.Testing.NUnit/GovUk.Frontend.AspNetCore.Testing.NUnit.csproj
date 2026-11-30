@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <!-- The first NUnit 4 release, so a test project can use any NUnit 4 or 5 version. -->
-    <PackageReference Include="NUnit" Version="4.0.1" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
   </ItemGroup>
 
   <ItemGroup>

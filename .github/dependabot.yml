@@ -4,6 +4,13 @@ updates:
     directory: /
     schedule:
       interval: 'daily'
+    # The package dependencies of the testing packages we ship are minimum versions for consumers,
+    # so they're only raised deliberately, not by Dependabot.
+    exclude-paths:
+      - 'src/GovUk.Frontend.AspNetCore.Testing/**'
+      - 'src/GovUk.Frontend.AspNetCore.Testing.Xunit.v3/**'
+      - 'src/GovUk.Frontend.AspNetCore.Testing.NUnit/**'
+      - 'src/GovUk.Frontend.AspNetCore.Testing.Playwright/**'
   - package-ecosystem: github-actions
     directory: /
     schedule:

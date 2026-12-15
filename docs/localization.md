@@ -7,7 +7,8 @@ The library ships with English content for everything it renders — `Error`, `T
 ## Getting started
 
 Add a resource file to your project — say `GovUkFrontendStrings.resx` alongside an empty
-`GovUkFrontendStrings` class — with a `.cy.resx` for each language you support, then:
+`GovUkFrontendStrings` class — plus a culture-specific file for each language you support (for
+example `GovUkFrontendStrings.cy.resx` for Welsh), then:
 
 ```csharp
 builder.Services.AddGovUkFrontend();
@@ -40,7 +41,7 @@ if you want to supply an `IGovUkFrontendLocalizer` of your own.
 builder.Services.AddGovUkFrontendLocalization(sp => new MyLocalizer());
 ```
 
-Either overload may be called before or after `AddGovUkFrontend()`.
+Any of the overloads may be called before or after `AddGovUkFrontend()`.
 
 ## Resource names
 
@@ -55,18 +56,22 @@ Three rules govern the values:
   rather than as fragments around it.
 - **`%{…}` placeholders must be kept verbatim.** `CharacterCount.TextareaDescriptionText.Characters`
   uses `%{count}` and `Pagination.Item.VisuallyHiddenText` uses `%{number}`. Numbers are substituted
-  using the invariant culture, matching what the govuk-frontend JavaScript does on the same page.
-- **`DateInput.ErrorMessage.*` values must contain exactly one `{0}`**, which is replaced with the
-  name of the field in error. A malformed value throws from inside the model binder.
+  using the invariant culture, with no digit grouping, as govuk-frontend's own templates do. The
+  govuk-frontend JavaScript formats numbers for the page's language instead, so `1000` in
+  server-rendered content can appear as `1,000` in [client-side content](#client-side-content).
+- **`DateInput.ErrorMessage.*` values are format strings containing `{0}`**, which is replaced with
+  the name of the field in error. A malformed value — an unbalanced brace, or a placeholder other
+  than `{0}` — throws from inside the model binder.
 
-The [error pages](error-pages.md) use names named after the page rather than a component:
+The [error pages](error-pages.md) have names based on the page rather than a component:
 `PageNotFoundPage.*` and `ProblemWithTheServicePage.*`.
 
 ## Client-side content
 
 Some content is rendered by the govuk-frontend JavaScript rather than by the server — the accordion's
-show/hide labels, the character count's remaining-characters counter, the file upload's drop zone, and
-the password input's announcements. The library passes these through as `data-i18n` attributes.
+show/hide labels, the character count's counter, the exit this page announcements, the file upload's
+button, status and drop zone text, and the password input's announcements. The library passes these
+through as `data-i18n` attributes.
 
 These names have **no built-in English**: when no content is supplied the attribute is omitted
 entirely and the JavaScript uses its own default. Supply content for *every* name in a group,
@@ -90,10 +95,10 @@ name per CLDR category — `Zero`, `One`, `Two`, `Few`, `Many` and `Other`:
 English needs only `one` and `other`; Welsh uses all six.
 
 > [!IMPORTANT]
-> **Supply every category your language uses, including `other`.** A category you leave out does *not*
-> fall back to your `other` — it falls back to govuk-frontend's own **English** default, because the
-> JavaScript merges your attributes over its English ones. Leaving out `other` is worse still: the
-> JavaScript throws.
+> **Supply every category your language uses, including `one` and `other`.** The JavaScript merges
+> your attributes over its own English ones, which define `one` and `other`. Leave out either of those
+> and you get govuk-frontend's **English** text for that category. Leave out any other category and
+> the JavaScript falls back to your `other`, logging a warning to the console.
 
 Only the categories you supply are written to the page, matching what govuk-frontend's own template
 does. Which categories a language needs is set by

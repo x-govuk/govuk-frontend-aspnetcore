@@ -200,9 +200,10 @@ internal partial class DefaultComponentGenerator
     /// </summary>
     /// <remarks>
     /// Categories without content are left out rather than filled in from <see cref="PluralTexts.Other"/>,
-    /// matching govuk-frontend, whose macro writes exactly the categories it is given. That means a
-    /// category a translation omits falls back to govuk-frontend's own English default in the browser,
-    /// not to the translation's <c>other</c>.
+    /// matching govuk-frontend, whose macro writes exactly the categories it is given. In the browser
+    /// the attributes are merged over govuk-frontend's English defaults, which define <c>one</c> and
+    /// <c>other</c>: omitting either of those gives the English text, while any other omitted category
+    /// falls back to the translation's <c>other</c>.
     /// </remarks>
     private static void AddI18nPluralAttributes(AttributeCollection attributes, string key, PluralTexts texts)
     {
